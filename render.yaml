@@ -1,6 +1,6 @@
-services:
+﻿services:
   - type: web
-    name: codepilot-api
+    name: zain973-codepilot-api
     runtime: python
     plan: free
     rootDir: backend
@@ -26,3 +26,4 @@ services:
         sync: false
       - key: GITHUB_TOKEN
         sync: false
+
