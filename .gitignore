@@ -1,0 +1,31 @@
+# dependencies / environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# builds
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# runtime data (indexes, cloned repos, sqlite db)
+backend/data/
+data/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+
+# os
+.DS_Store
+Thumbs.db
