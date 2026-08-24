@@ -1,6 +1,9 @@
+﻿![Live](https://img.shields.io/badge/Live-codepilot--ai--alpha.vercel.app-06B6D4?logo=vercel)
+![Backend](https://img.shields.io/badge/API-codepilot--api--gcnb.onrender.com-7C3AED?logo=render)
+
 # CodePilot AI
 
-**Your AI Engineering Copilot — Understand. Build. Debug. Ship.**
+**Your AI Engineering Copilot â€” Understand. Build. Debug. Ship.**
 
 CodePilot AI is a full-stack platform that indexes entire repositories into a hybrid retrieval engine and gives an engineering agent real tools: code search, file reads, git diffs, test runs, and structured change proposals. Every answer is grounded in your actual code with file-and-line citations.
 
@@ -12,25 +15,25 @@ CodePilot AI is a full-stack platform that indexes entire repositories into a hy
 
 | Landing | Workspace |
 |---|---|
-| Hero with animated pipeline (Repository → Understanding → RAG → Agent → Tools → Implementation), feature grid | Three-panel IDE layout: conversations · streaming chat with live tool traces · context panel with sources, artifacts, activity |
+| Hero with animated pipeline (Repository â†’ Understanding â†’ RAG â†’ Agent â†’ Tools â†’ Implementation), feature grid | Three-panel IDE layout: conversations Â· streaming chat with live tool traces Â· context panel with sources, artifacts, activity |
 
-Other surfaces: **Dashboard** (stats + activity), **Repositories** (connect/index), **Code Search** (natural language), **AI Tasks** (indexing + plan approval), **Changes & PRs** (reviewable diffs), **Evaluation**, **Settings** (provider status). `⌘K` opens the command palette everywhere.
+Other surfaces: **Dashboard** (stats + activity), **Repositories** (connect/index), **Code Search** (natural language), **AI Tasks** (indexing + plan approval), **Changes & PRs** (reviewable diffs), **Evaluation**, **Settings** (provider status). `âŒ˜K` opens the command palette everywhere.
 
 ---
 
 ## Features
 
-- **Repository understanding** — languages, frameworks, database, auth stack, testing tools, entry points, API routes, env variable names, important directories
-- **Real RAG pipeline** — language-aware chunking → metadata extraction → embeddings (optional) → vector store → hybrid retrieval (BM25 + vectors)
-- **Agentic loop with tool calling** — search, read files, repo structure, git diff, run tests; every call streamed to the UI
-- **Streaming answers with citations** — `[[file.ts:42-91]]` rendered as clickable chips that open the file at those lines
-- **Bug investigation / error analysis / implementation plans / test generation / PR drafting** — each a distinct agent action
-- **Human-approved changes only** — generated code lands as *proposed changesets* with server-computed diffs; "Apply" writes to the sandboxed working copy, never silently
+- **Repository understanding** â€” languages, frameworks, database, auth stack, testing tools, entry points, API routes, env variable names, important directories
+- **Real RAG pipeline** â€” language-aware chunking â†’ metadata extraction â†’ embeddings (optional) â†’ vector store â†’ hybrid retrieval (BM25 + vectors)
+- **Agentic loop with tool calling** â€” search, read files, repo structure, git diff, run tests; every call streamed to the UI
+- **Streaming answers with citations** â€” `[[file.ts:42-91]]` rendered as clickable chips that open the file at those lines
+- **Bug investigation / error analysis / implementation plans / test generation / PR drafting** â€” each a distinct agent action
+- **Human-approved changes only** â€” generated code lands as *proposed changesets* with server-computed diffs; "Apply" writes to the sandboxed working copy, never silently
 - **Persistent conversations** per repository with rename/pin/delete/search
-- **RAG evaluation suite** — deterministic retrieval benchmarks (relevance proxy, expected-file coverage, latency); LLM-judged metrics when a key is configured
-- **Observability** — retrieval/LLM latencies, token usage, event history (`GET /api/observability/summary`)
-- **Security** — scrypt password hashing, httpOnly JWT cookies, path-traversal protection, per-user repository isolation, layered rate limits, security headers
-- **Demo mode** — a realistic e-commerce repo (**ShopFlow**) ships bundled and pre-indexes on first boot. Zero setup for reviewers.
+- **RAG evaluation suite** â€” deterministic retrieval benchmarks (relevance proxy, expected-file coverage, latency); LLM-judged metrics when a key is configured
+- **Observability** â€” retrieval/LLM latencies, token usage, event history (`GET /api/observability/summary`)
+- **Security** â€” scrypt password hashing, httpOnly JWT cookies, path-traversal protection, per-user repository isolation, layered rate limits, security headers
+- **Demo mode** â€” a realistic e-commerce repo (**ShopFlow**) ships bundled and pre-indexes on first boot. Zero setup for reviewers.
 
 ---
 
@@ -38,7 +41,7 @@ Other surfaces: **Dashboard** (stats + activity), **Repositories** (connect/inde
 
 ```mermaid
 flowchart LR
-    subgraph Frontend [Next.js 14 · TypeScript]
+    subgraph Frontend [Next.js 14 Â· TypeScript]
         UI[Workspace UI]
     end
     subgraph Backend [FastAPI]
@@ -61,7 +64,7 @@ flowchart LR
     API --> GH
 ```
 
-Full diagrams: [`docs/architecture.md`](docs/architecture.md) · pipeline details: [`docs/rag.md`](docs/rag.md) · agent design: [`docs/agent.md`](docs/agent.md) · endpoints: [`docs/api.md`](docs/api.md)
+Full diagrams: [`docs/architecture.md`](docs/architecture.md) Â· pipeline details: [`docs/rag.md`](docs/rag.md) Â· agent design: [`docs/agent.md`](docs/agent.md) Â· endpoints: [`docs/api.md`](docs/api.md)
 
 ---
 
@@ -80,11 +83,11 @@ Full diagrams: [`docs/architecture.md`](docs/architecture.md) · pipeline detail
 
 ## System Design Highlights
 
-**RAG pipeline** — files are filtered by type/size, split on top-level declaration boundaries (functions/classes/types) with sliding-window fallback, tagged with symbols and line ranges, embedded in batches when a provider is configured, and always indexed lexically (BM25 over camelCase/snake_case-aware tokenization). Hybrid scores are normalized and combined (BM25 0.62 / vector 0.38) with symbol/path boosts.
+**RAG pipeline** â€” files are filtered by type/size, split on top-level declaration boundaries (functions/classes/types) with sliding-window fallback, tagged with symbols and line ranges, embedded in batches when a provider is configured, and always indexed lexically (BM25 over camelCase/snake_case-aware tokenization). Hybrid scores are normalized and combined (BM25 0.62 / vector 0.38) with symbol/path boosts.
 
-**Agent loop** — a ReAct-style cycle: retrieve top-k chunks as mandatory grounding context → LLM with tool schemas → execute chosen tools server-side → feed results back → synthesize answer with mandatory inline citations. Structured artifacts (`artifact:plan`, `artifact:file`, `artifact:pr` fenced JSON blocks) are parsed, validated, and persisted as reviewable objects — never applied silently.
+**Agent loop** â€” a ReAct-style cycle: retrieve top-k chunks as mandatory grounding context â†’ LLM with tool schemas â†’ execute chosen tools server-side â†’ feed results back â†’ synthesize answer with mandatory inline citations. Structured artifacts (`artifact:plan`, `artifact:file`, `artifact:pr` fenced JSON blocks) are parsed, validated, and persisted as reviewable objects â€” never applied silently.
 
-**Confidence** — an explicitly *estimated* label (High/Medium/Low) derived from evidence count and relevance scores. The UI states it is not a mathematical probability.
+**Confidence** â€” an explicitly *estimated* label (High/Medium/Low) derived from evidence count and relevance scores. The UI states it is not a mathematical probability.
 
 ---
 
@@ -109,7 +112,7 @@ cd backend
 pytest ../tests -q
 ```
 
-Open http://localhost:3000 → **Try the demo workspace** → ask *"How does authentication work?"*
+Open http://localhost:3000 â†’ **Try the demo workspace** â†’ ask *"How does authentication work?"*
 
 ---
 
@@ -132,8 +135,8 @@ See [.env.example](.env.example). Required for generation: one of `OPENAI_API_KE
 docker compose -f docker/docker-compose.yml up --build
 ```
 
-- **Frontend → Vercel**: set `BACKEND_URL` to your backend URL at build time.
-- **Backend → Render/Railway/Fly**: single container from `docker/Dockerfile.backend`; set `DATABASE_URL` to managed Postgres, optionally `QDRANT_URL` to Qdrant Cloud.
+- **Frontend â†’ Vercel**: set `BACKEND_URL` to your backend URL at build time.
+- **Backend â†’ Render/Railway/Fly**: single container from `docker/Dockerfile.backend`; set `DATABASE_URL` to managed Postgres, optionally `QDRANT_URL` to Qdrant Cloud.
 - Health check: `GET /health` returns provider status.
 - Production hardening: set `SECRET_KEY`, `COOKIE_SECURE=true`, `COOKIE_SAMESITE=none`.
 
@@ -180,3 +183,4 @@ The demo repo contains seeded, realistic defects (expired-token 500s, a pre-comm
 - Celery workers + incremental watch mode
 - Multi-tenant RBAC, audit log export
 - Inline diff editor for editing proposed changes before applying
+
